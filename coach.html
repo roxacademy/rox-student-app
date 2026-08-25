@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ROX Coach Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f0e0d;color:#f5f1ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.app{max-width:720px;margin:auto;padding-bottom:40px}.top{padding:20px;background:#151311;border-bottom:1px solid #332e29;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:900}.sub{font-size:11px;color:#9c948a;margin-top:4px;letter-spacing:.8px}
+main{padding:16px}.hero,.card{background:#1a1816;border:1px solid #332e29;border-radius:16px;padding:16px;margin-bottom:12px}
+h1,h2,h3{margin:0 0 8px}.muted{color:#aaa19a;font-size:13px;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#211e1b;border:1px solid #332e29;border-radius:12px;padding:13px}.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:#aaa19a}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}
+.btn{border:0;border-radius:10px;padding:11px 14px;background:#ff6b35;color:#160a04;font-weight:900;font-size:13px}.btn.secondary{background:#2a2622;color:#f5f1ea}.btn.danger{background:#5b2420;color:#fff}
+input,select{width:100%;background:#24211e;border:1px solid #3a342f;color:#fff;padding:11px;border-radius:10px;font-size:14px}.field{margin-bottom:10px}.field label{display:block;color:#aaa19a;font-size:10px;text-transform:uppercase;margin-bottom:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.student{padding:13px 0;border-top:1px solid #302b27}.student:first-child{border-top:0}.badge{font-size:10px;padding:5px 8px;border-radius:20px;background:#2b2723;color:#c7bdb4}
+.notice{padding:11px;border-left:3px solid #ff6b35;background:#211e1b;border-radius:8px;margin-top:8px}.empty{padding:20px;text-align:center;color:#8e8780}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:12px}nav button{white-space:nowrap}
+.hidden{display:none!important}.small{font-size:11px}.ok{color:#9ed49e}.warn{color:#f0c27b}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">ROX TAEKWONDO ACADEMY</div><div class="sub">COACH DASHBOARD</div></header>
+<main>
+<section id="login" class="hero">
+<h1>Coach Access</h1><p class="muted">This is the dashboard for managing the student list on this device.</p>
+<div class="field"><label>Coach PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN"></div>
+<button class="btn" onclick="login()">Open Dashboard</button>
+<p class="small muted" style="margin-top:10px">Demo PIN: <b>1234</b>. This is not secure authentication; use a real backend before storing private student information.</p>
+</section>
+
+<section id="dash" class="hidden">
+<nav>
+<button class="btn secondary" onclick="showTab('overview')">Overview</button>
+<button class="btn secondary" onclick="showTab('students')">Students</button>
+<button class="btn secondary" onclick="showTab('add')">Add Member</button>
+<button class="btn secondary" onclick="showTab('notices')">Notices</button>
+</nav>
+
+<div id="overview" class="tab">
+<div class="hero"><h1>Academy Overview</h1><p class="muted">See your students and attendance at a glance.</p></div>
+<div class="stats">
+<div class="stat"><b id="total">0</b><span>Students</span></div>
+<div class="stat"><b id="present">0</b><span>Present today</span></div>
+<div class="stat"><b id="avg">0%</b><span>Avg attendance</span></div>
+</div>
+<div class="card"><h2>Recent students</h2><div id="recent"></div></div>
+</div>
+
+<div id="students" class="tab hidden">
+<div class="card"><h2>All Students</h2><div class="field"><input id="search" placeholder="Search name, phone, belt..." oninput="renderStudents()"></div><div id="studentList"></div></div>
+</div>
+
+<div id="add" class="tab hidden">
+<div class="card"><h2>Add Member</h2>
+<div class="field"><label>Full name</label><input id="name" placeholder="Student name"></div>
+<div class="field"><label>Age</label><input id="age" type="number" placeholder="Age"></div>
+<div class="field"><label>Phone</label><input id="phone" inputmode="tel" placeholder="Phone number"></div>
+<div class="field"><label>Belt</label><select id="belt"><option>White</option><option>Yellow</option><option>Green</option><option>Blue</option><option>Red</option><option>Black</option></select></div>
+<div class="field"><label>School</label><input id="school" placeholder="School name"></div>
+<div class="field"><label>Batch</label><input id="batch" placeholder="e.g. Monday 5 PM"></div>
+<button class="btn" onclick="addStudent()">Add Student</button>
+</div>
+</div>
+
+<div id="notices" class="tab hidden">
+<div class="card"><h2>Academy Notice</h2><div class="field"><label>Message</label><input id="noticeText" placeholder="Write an announcement"></div><button class="btn" onclick="addNotice()">Post Notice</button><div id="noticeList"></div></div>
+</div>
+
+<div id="detail" class="card hidden"></div>
+</section>
+</main>
+</div>
+<script>
+const KEY="roxCoachDataV1";
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+students:[
+{id:1,name:"Demo Student",age:"12",phone:"",belt:"Green",school:"ROX Academy",batch:"Monday 5 PM",attendance:92,presentToday:false}
+],
+notices:["Welcome to the ROX Student App."]
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function login(){if(document.getElementById("pin").value==="1234"){document.getElementById("login").classList.add("hidden");document.getElementById("dash").classList.remove("hidden");render()}else alert("Incorrect PIN");}
+function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.getElementById("detail").classList.add("hidden");if(id==="students")renderStudents();if(id==="notices")renderNotices();}
+function render(){document.getElementById("total").textContent=data.students.length;document.getElementById("present").textContent=data.students.filter(s=>s.presentToday).length;let avg=data.students.length?Math.round(data.students.reduce((a,s)=>a+Number(s.attendance||0),0)/data.students.length):0;document.getElementById("avg").textContent=avg+"%";document.getElementById("recent").innerHTML=data.students.slice(-5).reverse().map(s=>`<div class="student"><div class="row"><div class="grow"><b>${esc(s.name)}</b><div class="muted">${esc(s.belt)} belt • ${esc(s.batch||"No batch")}</div></div><span class="badge">${s.attendance||0}%</span></div></div>`).join("")||'<div class="empty">No students yet.</div>';renderNotices();}
+function renderStudents(){let q=(document.getElementById("search")?.value||"").toLowerCase();let list=data.students.filter(s=>[s.name,s.phone,s.belt,s.school,s.batch].join(" ").toLowerCase().includes(q));document.getElementById("studentList").innerHTML=list.map(s=>`<div class="student"><div class="row"><div class="grow"><b>${esc(s.name)}</b><div class="muted">${esc(s.school||"")} • Age ${esc(s.age||"-")} • ${esc(s.belt)} belt</div><div class="small muted">${esc(s.phone||"No phone")} • ${esc(s.batch||"No batch")}</div></div><span class="badge">${s.attendance||0}%</span></div><div class="actions" style="margin-top:9px"><button class="btn secondary" onclick="toggleAttendance(${s.id})">${s.presentToday?"Mark Absent":"Mark Present"}</button><button class="btn secondary" onclick="viewStudent(${s.id})">Details</button><button class="btn danger" onclick="removeStudent(${s.id})">Delete</button></div></div>`).join("")||'<div class="empty">No matching students.</div>';}
+function addStudent(){let name=document.getElementById("name").value.trim();if(!name){alert("Enter the student's name");return}data.students.push({id:Date.now(),name,age:document.getElementById("age").value,phone:document.getElementById("phone").value,belt:document.getElementById("belt").value,school:document.getElementById("school").value,batch:document.getElementById("batch").value,attendance:100,presentToday:false});save();["name","age","phone","school","batch"].forEach(id=>document.getElementById(id).value="");render();showTab("students");}
+function toggleAttendance(id){let s=data.students.find(x=>x.id===id);if(!s)return;s.presentToday=!s.presentToday;let current=Number(s.attendance||0);s.attendance=Math.max(0,Math.min(100,Math.round(current+(s.presentToday?1:-1))));save();render();showTab("students");}
+function removeStudent(id){if(confirm("Delete this student?")){data.students=data.students.filter(s=>s.id!==id);save();render();showTab("students");}}
+function viewStudent(id){let s=data.students.find(x=>x.id===id);let d=document.getElementById("detail");d.classList.remove("hidden");d.innerHTML=`<h2>${esc(s.name)}</h2><p class="muted">Student details</p><div class="notice"><b>Age:</b> ${esc(s.age||"-")}<br><b>Phone:</b> ${esc(s.phone||"-")}<br><b>Belt:</b> ${esc(s.belt)}<br><b>School:</b> ${esc(s.school||"-")}<br><b>Batch:</b> ${esc(s.batch||"-")}<br><b>Attendance:</b> ${s.attendance||0}%<br><b>Today:</b> ${s.presentToday?"Present":"Absent"}</div>`;window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});}
+function addNotice(){let x=document.getElementById("noticeText").value.trim();if(!x)return;data.notices.unshift(x);document.getElementById("noticeText").value="";save();renderNotices();}
+function renderNotices(){let el=document.getElementById("noticeList");if(!el)return;el.innerHTML=data.notices.map(n=>`<div class="notice">${esc(n)}</div>`).join("");}
+function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+</script>
+</body></html>
