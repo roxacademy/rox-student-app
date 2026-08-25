@@ -1,15 +1,35 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}body{margin:0;background:#0f0e0d;color:#f5f1ea;font-family:Arial,sans-serif;padding-bottom:82px}
-.app{max-width:540px;margin:auto}.top{padding:20px 18px;border-bottom:1px solid #332e29;background:#151311}
-.brand{font-size:20px;font-weight:900;letter-spacing:1px}.sub{font-size:11px;color:#9c948a;margin-top:4px}
-main{padding:16px}.hero,.card{background:#1a1816;border:1px solid #332e29;border-radius:14px;padding:17px;margin-bottom:12px}
-.hero h1{margin:0 0 7px;font-size:25px}.muted{color:#9c948a;font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-a.tile{display:block;text-decoration:none;color:#f5f1ea;background:#1a1816;border:1px solid #332e29;border-radius:14px;padding:17px;font-weight:800;min-height:88px}
-.tile b{display:block;font-size:25px;margin-bottom:8px}.title{font-size:19px;font-weight:900;margin:5px 0 14px}
-.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.badge{background:#292521;color:#9c948a;border-radius:20px;padding:5px 9px;font-size:10px}
-nav{position:fixed;bottom:0;left:0;right:0;max-width:540px;margin:auto;display:flex;background:#1a1816;border-top:1px solid #332e29;z-index:10}
-nav a{flex:1;text-align:center;padding:10px 2px 12px;color:#9c948a;text-decoration:none;font-size:10px;font-weight:800}nav a b{display:block;font-size:19px;margin-bottom:3px}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #332e29;background:#221f1c;color:#f5f1ea;font-size:14px}
-label{display:block;color:#9c948a;font-size:10px;text-transform:uppercase;margin:0 0 6px}.field{margin-bottom:12px}
-.btn{display:block;text-align:center;text-decoration:none;width:100%;padding:13px;border-radius:10px;background:#ff6b35;color:#160a04;font-weight:900;border:0}
-</style><title>ROX Student — Attendance</title></head><body><div class="app"><header class="top"><div class="brand">ROX TAEKWONDO ACADEMY</div><div class="sub">STUDENT APP</div></header><main><div class="title">My Attendance</div><div class="card"><div class="row"><div class="grow"><b>Attendance</b><div class="muted">Your coach can update your attendance in the academy system.</div></div><span class="badge">0%</span></div></div><div class="card"><div class="muted">No attendance records yet.</div></div></main><nav><a href="index.html"><b>⌂</b>Home</a><a href="classes.html"><b>▦</b>Classes</a><a href="attendance.html"><b>✓</b>Attendance</a><a href="updates.html"><b>🔔</b>Updates</a><a href="profile.html"><b>👤</b>Profile</a></nav></div></body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attendance • ROX</title><style>
+
+:root{--bg:#0d0e10;--card:#17181b;--card2:#202126;--line:#34363b;--text:#f5f5f5;--muted:#aaa;--accent:#f07a4b;--danger:#8f332d;--ok:#347a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1050px;margin:auto;padding:18px}.top{padding:28px 18px 20px;border-bottom:1px solid var(--line);background:#111214}.brand{font-size:28px;font-weight:800;letter-spacing:.5px}.sub{color:var(--muted);margin-top:5px}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin:18px 0}.hero h1{margin:0 0 12px;font-size:38px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:125px}.tile .ico{font-size:32px}.tile h2{margin:12px 0 0;font-size:20px}.notice{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#151619eF;border-top:1px solid var(--line);backdrop-filter:blur(12px);padding:8px}.nav a{text-align:center;padding:10px 4px;color:#aaa;font-size:13px}.nav a.active{color:#fff}.nav span{display:block;font-size:22px;margin-bottom:4px}button,input,select,textarea{font:inherit}button{border:0;border-radius:14px;padding:12px 17px;background:var(--card2);color:#fff;font-weight:700;cursor:pointer}button.primary{background:var(--accent);color:#111}button.danger{background:var(--danger)}button.ok{background:var(--ok)}input,select,textarea{width:100%;background:#101114;border:1px solid var(--line);color:#fff;border-radius:13px;padding:12px;margin:6px 0 12px}label{font-size:13px;color:#bbb}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.between{display:flex;justify-content:space-between;gap:12px;align-items:center}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line);vertical-align:top}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#292b31;color:#ddd;font-size:12px}.stat{font-size:30px;font-weight:800}.small{font-size:13px}.hidden{display:none!important}.tabs{display:flex;gap:10px;overflow:auto;padding-bottom:4px}.tabs button{white-space:nowrap}.search{margin-bottom:8px}.profileline{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{height:18px}
+@media(max-width:700px){.grid,.grid3{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}.profileline{grid-template-columns:1fr}.table{font-size:13px}.wrap{padding:12px}.tile{padding:17px}.nav{position:fixed;left:0;right:0;bottom:0;z-index:10}.page{padding-bottom:82px}}
+
+</style></head><body><div id="app"></div><script>
+
+const KEY='roxAcademyDataV1';
+const defaults={
+ students:[
+  {id:'S001',name:'Demo Student',age:12,belt:'Green Belt',phone:'',className:'Monday 5 PM',email:'',notes:'',active:true},
+ ],
+ attendance:[],
+ classes:[
+  {id:'C001',name:'Monday Evening',day:'Monday',time:'5:00 PM',coach:'ROX Coach',location:'Academy'},
+  {id:'C002',name:'Wednesday Evening',day:'Wednesday',time:'5:00 PM',coach:'ROX Coach',location:'Academy'}
+ ],
+ notices:[{id:'N001',title:'Welcome to ROX Student App',body:'Train hard, stay consistent and achieve your goals.',date:new Date().toLocaleDateString()}]
+};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function id(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function nav(active){
+ const items=[['index.html','⌂','Home'],['classes.html','▦','Classes'],['attendance.html','✓','Attendance'],['updates.html','🔔','Updates'],['profile.html','👤','Profile']];
+ return `<div class="nav">${items.map(x=>`<a class="${active===x[2].toLowerCase()?'active':''}" href="${x[0]}"><span>${x[1]}</span>${x[2]}</a>`).join('')}</div>`
+}
+function header(sub='STUDENT APP'){return `<header class="top"><div class="brand">ROX TAEKWONDO ACADEMY</div><div class="sub">${sub}</div></header>`}
+function selectedStudent(d){return d.students.find(s=>s.id===localStorage.getItem('roxSelectedStudent'))||d.students[0]}
+
+</script><script>
+const d=load(),s=selectedStudent(d), rows=d.attendance.filter(a=>a.studentId===s?.id), present=rows.filter(a=>a.status==='Present').length;
+document.getElementById('app').innerHTML=header()+`<main class="wrap page"><section class="hero"><h1>Attendance</h1><div class="grid3"><div><div class="stat">${rows.length?Math.round(present/rows.length*100):0}%</div><div class="muted small">Attendance</div></div><div><div class="stat">${present}</div><div class="muted small">Present</div></div><div><div class="stat">${rows.length-present}</div><div class="muted small">Absent</div></div></div></section><section class="card"><table class="table"><tr><th>Date</th><th>Status</th><th>Class</th></tr>${rows.slice().reverse().map(a=>`<tr><td>${esc(a.date)}</td><td><span class="pill">${esc(a.status)}</span></td><td>${esc(a.className||'')}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">No attendance records yet.</td></tr>'}</table></section></main>${nav('attendance')}`;</script></body></html>

@@ -1,97 +1,64 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ROX Coach Dashboard</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0f0e0d;color:#f5f1ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.app{max-width:720px;margin:auto;padding-bottom:40px}.top{padding:20px;background:#151311;border-bottom:1px solid #332e29;position:sticky;top:0;z-index:5}
-.brand{font-size:20px;font-weight:900}.sub{font-size:11px;color:#9c948a;margin-top:4px;letter-spacing:.8px}
-main{padding:16px}.hero,.card{background:#1a1816;border:1px solid #332e29;border-radius:16px;padding:16px;margin-bottom:12px}
-h1,h2,h3{margin:0 0 8px}.muted{color:#aaa19a;font-size:13px;line-height:1.45}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#211e1b;border:1px solid #332e29;border-radius:12px;padding:13px}.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:#aaa19a}
-.row{display:flex;gap:10px;align-items:center}.grow{flex:1}
-.btn{border:0;border-radius:10px;padding:11px 14px;background:#ff6b35;color:#160a04;font-weight:900;font-size:13px}.btn.secondary{background:#2a2622;color:#f5f1ea}.btn.danger{background:#5b2420;color:#fff}
-input,select{width:100%;background:#24211e;border:1px solid #3a342f;color:#fff;padding:11px;border-radius:10px;font-size:14px}.field{margin-bottom:10px}.field label{display:block;color:#aaa19a;font-size:10px;text-transform:uppercase;margin-bottom:5px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.student{padding:13px 0;border-top:1px solid #302b27}.student:first-child{border-top:0}.badge{font-size:10px;padding:5px 8px;border-radius:20px;background:#2b2723;color:#c7bdb4}
-.notice{padding:11px;border-left:3px solid #ff6b35;background:#211e1b;border-radius:8px;margin-top:8px}.empty{padding:20px;text-align:center;color:#8e8780}
-nav{display:flex;gap:8px;overflow:auto;margin-bottom:12px}nav button{white-space:nowrap}
-.hidden{display:none!important}.small{font-size:11px}.ok{color:#9ed49e}.warn{color:#f0c27b}
-</style>
-</head>
-<body>
-<div class="app">
-<header class="top"><div class="brand">ROX TAEKWONDO ACADEMY</div><div class="sub">COACH DASHBOARD</div></header>
-<main>
-<section id="login" class="hero">
-<h1>Coach Access</h1><p class="muted">This is the dashboard for managing the student list on this device.</p>
-<div class="field"><label>Coach PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN"></div>
-<button class="btn" onclick="login()">Open Dashboard</button>
-<p class="small muted" style="margin-top:10px">Demo PIN: <b>1234</b>. This is not secure authentication; use a real backend before storing private student information.</p>
-</section>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROX Coach Dashboard</title><style>
 
-<section id="dash" class="hidden">
-<nav>
-<button class="btn secondary" onclick="showTab('overview')">Overview</button>
-<button class="btn secondary" onclick="showTab('students')">Students</button>
-<button class="btn secondary" onclick="showTab('add')">Add Member</button>
-<button class="btn secondary" onclick="showTab('notices')">Notices</button>
-</nav>
+:root{--bg:#0d0e10;--card:#17181b;--card2:#202126;--line:#34363b;--text:#f5f5f5;--muted:#aaa;--accent:#f07a4b;--danger:#8f332d;--ok:#347a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1050px;margin:auto;padding:18px}.top{padding:28px 18px 20px;border-bottom:1px solid var(--line);background:#111214}.brand{font-size:28px;font-weight:800;letter-spacing:.5px}.sub{color:var(--muted);margin-top:5px}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin:18px 0}.hero h1{margin:0 0 12px;font-size:38px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:125px}.tile .ico{font-size:32px}.tile h2{margin:12px 0 0;font-size:20px}.notice{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#151619eF;border-top:1px solid var(--line);backdrop-filter:blur(12px);padding:8px}.nav a{text-align:center;padding:10px 4px;color:#aaa;font-size:13px}.nav a.active{color:#fff}.nav span{display:block;font-size:22px;margin-bottom:4px}button,input,select,textarea{font:inherit}button{border:0;border-radius:14px;padding:12px 17px;background:var(--card2);color:#fff;font-weight:700;cursor:pointer}button.primary{background:var(--accent);color:#111}button.danger{background:var(--danger)}button.ok{background:var(--ok)}input,select,textarea{width:100%;background:#101114;border:1px solid var(--line);color:#fff;border-radius:13px;padding:12px;margin:6px 0 12px}label{font-size:13px;color:#bbb}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.between{display:flex;justify-content:space-between;gap:12px;align-items:center}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line);vertical-align:top}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#292b31;color:#ddd;font-size:12px}.stat{font-size:30px;font-weight:800}.small{font-size:13px}.hidden{display:none!important}.tabs{display:flex;gap:10px;overflow:auto;padding-bottom:4px}.tabs button{white-space:nowrap}.search{margin-bottom:8px}.profileline{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{height:18px}
+@media(max-width:700px){.grid,.grid3{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}.profileline{grid-template-columns:1fr}.table{font-size:13px}.wrap{padding:12px}.tile{padding:17px}.nav{position:fixed;left:0;right:0;bottom:0;z-index:10}.page{padding-bottom:82px}}
 
-<div id="overview" class="tab">
-<div class="hero"><h1>Academy Overview</h1><p class="muted">See your students and attendance at a glance.</p></div>
-<div class="stats">
-<div class="stat"><b id="total">0</b><span>Students</span></div>
-<div class="stat"><b id="present">0</b><span>Present today</span></div>
-<div class="stat"><b id="avg">0%</b><span>Avg attendance</span></div>
-</div>
-<div class="card"><h2>Recent students</h2><div id="recent"></div></div>
-</div>
+</style></head><body><div id="app"></div><script>
 
-<div id="students" class="tab hidden">
-<div class="card"><h2>All Students</h2><div class="field"><input id="search" placeholder="Search name, phone, belt..." oninput="renderStudents()"></div><div id="studentList"></div></div>
-</div>
-
-<div id="add" class="tab hidden">
-<div class="card"><h2>Add Member</h2>
-<div class="field"><label>Full name</label><input id="name" placeholder="Student name"></div>
-<div class="field"><label>Age</label><input id="age" type="number" placeholder="Age"></div>
-<div class="field"><label>Phone</label><input id="phone" inputmode="tel" placeholder="Phone number"></div>
-<div class="field"><label>Belt</label><select id="belt"><option>White</option><option>Yellow</option><option>Green</option><option>Blue</option><option>Red</option><option>Black</option></select></div>
-<div class="field"><label>School</label><input id="school" placeholder="School name"></div>
-<div class="field"><label>Batch</label><input id="batch" placeholder="e.g. Monday 5 PM"></div>
-<button class="btn" onclick="addStudent()">Add Student</button>
-</div>
-</div>
-
-<div id="notices" class="tab hidden">
-<div class="card"><h2>Academy Notice</h2><div class="field"><label>Message</label><input id="noticeText" placeholder="Write an announcement"></div><button class="btn" onclick="addNotice()">Post Notice</button><div id="noticeList"></div></div>
-</div>
-
-<div id="detail" class="card hidden"></div>
-</section>
-</main>
-</div>
-<script>
-const KEY="roxCoachDataV1";
-let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
-students:[
-{id:1,name:"Demo Student",age:"12",phone:"",belt:"Green",school:"ROX Academy",batch:"Monday 5 PM",attendance:92,presentToday:false}
-],
-notices:["Welcome to the ROX Student App."]
+const KEY='roxAcademyDataV1';
+const defaults={
+ students:[
+  {id:'S001',name:'Demo Student',age:12,belt:'Green Belt',phone:'',className:'Monday 5 PM',email:'',notes:'',active:true},
+ ],
+ attendance:[],
+ classes:[
+  {id:'C001',name:'Monday Evening',day:'Monday',time:'5:00 PM',coach:'ROX Coach',location:'Academy'},
+  {id:'C002',name:'Wednesday Evening',day:'Wednesday',time:'5:00 PM',coach:'ROX Coach',location:'Academy'}
+ ],
+ notices:[{id:'N001',title:'Welcome to ROX Student App',body:'Train hard, stay consistent and achieve your goals.',date:new Date().toLocaleDateString()}]
 };
-function save(){localStorage.setItem(KEY,JSON.stringify(data));}
-function login(){if(document.getElementById("pin").value==="1234"){document.getElementById("login").classList.add("hidden");document.getElementById("dash").classList.remove("hidden");render()}else alert("Incorrect PIN");}
-function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.getElementById("detail").classList.add("hidden");if(id==="students")renderStudents();if(id==="notices")renderNotices();}
-function render(){document.getElementById("total").textContent=data.students.length;document.getElementById("present").textContent=data.students.filter(s=>s.presentToday).length;let avg=data.students.length?Math.round(data.students.reduce((a,s)=>a+Number(s.attendance||0),0)/data.students.length):0;document.getElementById("avg").textContent=avg+"%";document.getElementById("recent").innerHTML=data.students.slice(-5).reverse().map(s=>`<div class="student"><div class="row"><div class="grow"><b>${esc(s.name)}</b><div class="muted">${esc(s.belt)} belt • ${esc(s.batch||"No batch")}</div></div><span class="badge">${s.attendance||0}%</span></div></div>`).join("")||'<div class="empty">No students yet.</div>';renderNotices();}
-function renderStudents(){let q=(document.getElementById("search")?.value||"").toLowerCase();let list=data.students.filter(s=>[s.name,s.phone,s.belt,s.school,s.batch].join(" ").toLowerCase().includes(q));document.getElementById("studentList").innerHTML=list.map(s=>`<div class="student"><div class="row"><div class="grow"><b>${esc(s.name)}</b><div class="muted">${esc(s.school||"")} • Age ${esc(s.age||"-")} • ${esc(s.belt)} belt</div><div class="small muted">${esc(s.phone||"No phone")} • ${esc(s.batch||"No batch")}</div></div><span class="badge">${s.attendance||0}%</span></div><div class="actions" style="margin-top:9px"><button class="btn secondary" onclick="toggleAttendance(${s.id})">${s.presentToday?"Mark Absent":"Mark Present"}</button><button class="btn secondary" onclick="viewStudent(${s.id})">Details</button><button class="btn danger" onclick="removeStudent(${s.id})">Delete</button></div></div>`).join("")||'<div class="empty">No matching students.</div>';}
-function addStudent(){let name=document.getElementById("name").value.trim();if(!name){alert("Enter the student's name");return}data.students.push({id:Date.now(),name,age:document.getElementById("age").value,phone:document.getElementById("phone").value,belt:document.getElementById("belt").value,school:document.getElementById("school").value,batch:document.getElementById("batch").value,attendance:100,presentToday:false});save();["name","age","phone","school","batch"].forEach(id=>document.getElementById(id).value="");render();showTab("students");}
-function toggleAttendance(id){let s=data.students.find(x=>x.id===id);if(!s)return;s.presentToday=!s.presentToday;let current=Number(s.attendance||0);s.attendance=Math.max(0,Math.min(100,Math.round(current+(s.presentToday?1:-1))));save();render();showTab("students");}
-function removeStudent(id){if(confirm("Delete this student?")){data.students=data.students.filter(s=>s.id!==id);save();render();showTab("students");}}
-function viewStudent(id){let s=data.students.find(x=>x.id===id);let d=document.getElementById("detail");d.classList.remove("hidden");d.innerHTML=`<h2>${esc(s.name)}</h2><p class="muted">Student details</p><div class="notice"><b>Age:</b> ${esc(s.age||"-")}<br><b>Phone:</b> ${esc(s.phone||"-")}<br><b>Belt:</b> ${esc(s.belt)}<br><b>School:</b> ${esc(s.school||"-")}<br><b>Batch:</b> ${esc(s.batch||"-")}<br><b>Attendance:</b> ${s.attendance||0}%<br><b>Today:</b> ${s.presentToday?"Present":"Absent"}</div>`;window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});}
-function addNotice(){let x=document.getElementById("noticeText").value.trim();if(!x)return;data.notices.unshift(x);document.getElementById("noticeText").value="";save();renderNotices();}
-function renderNotices(){let el=document.getElementById("noticeList");if(!el)return;el.innerHTML=data.notices.map(n=>`<div class="notice">${esc(n)}</div>`).join("");}
-function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-</script>
-</body></html>
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function id(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function nav(active){
+ const items=[['index.html','⌂','Home'],['classes.html','▦','Classes'],['attendance.html','✓','Attendance'],['updates.html','🔔','Updates'],['profile.html','👤','Profile']];
+ return `<div class="nav">${items.map(x=>`<a class="${active===x[2].toLowerCase()?'active':''}" href="${x[0]}"><span>${x[1]}</span>${x[2]}</a>`).join('')}</div>`
+}
+function header(sub='STUDENT APP'){return `<header class="top"><div class="brand">ROX TAEKWONDO ACADEMY</div><div class="sub">${sub}</div></header>`}
+function selectedStudent(d){return d.students.find(s=>s.id===localStorage.getItem('roxSelectedStudent'))||d.students[0]}
+
+</script><script>
+let d=load();
+function render(){
+ d=load();
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const students=d.students.filter(s=>[s.name,s.phone,s.belt,s.id].join(' ').toLowerCase().includes(q));
+ document.getElementById('app').innerHTML=header('COACH DASHBOARD')+`<main class="wrap">
+<div class="tabs"><button onclick="show('overview')">Overview</button><button onclick="show('students')">Students</button><button onclick="show('add')">Add Member</button><button onclick="show('attendance')">Attendance</button><button onclick="show('notices')">Notices</button><button onclick="show('classes')">Classes</button></div>
+<section id="panel"></section></main>`;
+ show('overview');
+}
+function show(tab){
+ const p=document.getElementById('panel'); d=load();
+ if(tab==='overview') p.innerHTML=`<section class="hero"><h1>Coach Dashboard</h1><p class="muted">Manage your ROX Academy from one place.</p><div class="grid3"><div class="card"><div class="stat">${d.students.length}</div><div class="muted">Students</div></div><div class="card"><div class="stat">${d.classes.length}</div><div class="muted">Classes</div></div><div class="card"><div class="stat">${d.attendance.filter(x=>x.status==='Present').length}</div><div class="muted">Present records</div></div></div></section><section class="card"><h2>Quick actions</h2><div class="row"><button class="primary" onclick="show('add')">+ Add Student</button><button onclick="show('attendance')">Mark Attendance</button><button onclick="show('notices')">Post Notice</button></div></section>`;
+ if(tab==='students') p.innerHTML=`<section class="card"><div class="between"><div><h1>All Students</h1><p class="muted">Search, view and manage members.</p></div><button class="primary" onclick="show('add')">+ Add Member</button></div><input id="search" class="search" placeholder="Search name, phone, belt..." oninput="showStudents()" value="${esc(window._q||'')}"><div id="studentList"></div></section>` ,showStudents();
+ if(tab==='add') p.innerHTML=`<section class="card"><h1>Add Student</h1><form onsubmit="addStudent(event)"><label>Full name</label><input name="name" required><label>Age</label><input name="age" type="number" min="3" max="80" required><label>Belt</label><select name="belt"><option>White Belt</option><option>Yellow Belt</option><option>Green Belt</option><option>Blue Belt</option><option>Red Belt</option><option>Black Belt</option></select><label>Phone</label><input name="phone" type="tel"><label>Email</label><input name="email" type="email"><label>Class</label><input name="className" placeholder="Monday 5 PM"><label>Notes</label><textarea name="notes"></textarea><button class="primary" type="submit">Save Student</button></form></section>`;
+ if(tab==='attendance') p.innerHTML=`<section class="card"><h1>Mark Attendance</h1><form onsubmit="markAttendance(event)"><label>Student</label><select name="studentId">${d.students.map(s=>`<option value="${s.id}">${esc(s.name)} • ${esc(s.belt)}</option>`).join('')}</select><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"><label>Status</label><select name="status"><option>Present</option><option>Absent</option></select><label>Class</label><input name="className" placeholder="Monday 5 PM"><button class="primary">Save Attendance</button></form></section><section class="card"><h2>Recent records</h2><table class="table"><tr><th>Date</th><th>Student</th><th>Status</th></tr>${d.attendance.slice().reverse().slice(0,30).map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(d.students.find(s=>s.id===a.studentId)?.name||'Unknown')}</td><td>${esc(a.status)}</td></tr>`).join('')}</table></section>`;
+ if(tab==='notices') p.innerHTML=`<section class="card"><h1>Post Notice</h1><form onsubmit="addNotice(event)"><label>Title</label><input name="title" required><label>Message</label><textarea name="body" rows="5" required></textarea><button class="primary">Publish Notice</button></form></section><section class="card"><h2>Published Notices</h2>${d.notices.map(n=>`<article class="card"><div class="between"><b>${esc(n.title)}</b><button class="danger" onclick="deleteNotice('${n.id}')">Delete</button></div><p class="muted">${esc(n.body)}</p></article>`).join('')}</section>`;
+ if(tab==='classes') p.innerHTML=`<section class="card"><h1>Classes</h1><form onsubmit="addClass(event)"><label>Name</label><input name="name" required><label>Day</label><input name="day" required placeholder="Monday"><label>Time</label><input name="time" required placeholder="5:00 PM"><label>Coach</label><input name="coach" value="ROX Coach"><label>Location</label><input name="location" value="Academy"><button class="primary">Add Class</button></form></section><section class="card">${d.classes.map(c=>`<div class="between"><div><b>${esc(c.name)}</b><div class="muted small">${esc(c.day)} • ${esc(c.time)} • ${esc(c.location)}</div></div><button class="danger" onclick="deleteClass('${c.id}')">Delete</button></div><hr style="border-color:var(--line)">`).join('')}</section>`;
+}
+function showStudents(){const d=load(),q=(document.getElementById('search')?.value||'').toLowerCase();window._q=q;const arr=d.students.filter(s=>[s.name,s.phone,s.belt,s.id].join(' ').toLowerCase().includes(q));document.getElementById('studentList').innerHTML=arr.map(s=>`<div class="card"><div class="between"><div><h2>${esc(s.name)}</h2><div class="muted">${esc(s.id)} • Age ${esc(s.age)} • ${esc(s.belt)}</div><div class="muted small">${esc(s.phone||'No phone')} • ${esc(s.className||'No class')}</div></div><span class="pill">${s.active?'Active':'Inactive'}</span></div><div class="row" style="margin-top:14px"><button class="ok" onclick="present('${s.id}')">Mark Present</button><button onclick="details('${s.id}')">Details</button><button class="danger" onclick="removeStudent('${s.id}')">Delete</button></div></div>`).join('')||'<p class="muted">No students found.</p>'}
+function addStudent(e){e.preventDefault();const f=new FormData(e.target),d=load();d.students.push({id:'S'+String(d.students.length+1).padStart(3,'0'),name:f.get('name'),age:f.get('age'),belt:f.get('belt'),phone:f.get('phone'),email:f.get('email'),className:f.get('className'),notes:f.get('notes'),active:true});save(d);alert('Student added');show('students')}
+function present(sid){const d=load();d.attendance.push({studentId:sid,date:new Date().toISOString().slice(0,10),status:'Present',className:d.students.find(s=>s.id===sid)?.className||''});save(d);alert('Marked present');show('students')}
+function markAttendance(e){e.preventDefault();const f=new FormData(e.target),d=load();d.attendance.push({studentId:f.get('studentId'),date:f.get('date'),status:f.get('status'),className:f.get('className')});save(d);alert('Attendance saved');show('attendance')}
+function addNotice(e){e.preventDefault();const f=new FormData(e.target),d=load();d.notices.unshift({id:id('N'),title:f.get('title'),body:f.get('body'),date:new Date().toLocaleDateString()});save(d);e.target.reset();alert('Notice published');show('notices')}
+function deleteNotice(x){const d=load();d.notices=d.notices.filter(n=>n.id!==x);save(d);show('notices')}
+function addClass(e){e.preventDefault();const f=new FormData(e.target),d=load();d.classes.push({id:id('C'),name:f.get('name'),day:f.get('day'),time:f.get('time'),coach:f.get('coach'),location:f.get('location')});save(d);e.target.reset();alert('Class added');show('classes')}
+function deleteClass(x){const d=load();d.classes=d.classes.filter(c=>c.id!==x);save(d);show('classes')}
+function removeStudent(x){if(!confirm('Delete this student?'))return;const d=load();d.students=d.students.filter(s=>s.id!==x);d.attendance=d.attendance.filter(a=>a.studentId!==x);save(d);show('students')}
+function details(x){const d=load(),s=d.students.find(a=>a.id===x);alert(`Student: ${s.name}\\nID: ${s.id}\\nAge: ${s.age}\\nBelt: ${s.belt}\\nPhone: ${s.phone||'-'}\\nEmail: ${s.email||'-'}\\nClass: ${s.className||'-'}\\nNotes: ${s.notes||'-'}`)}
+render();
+</script></body></html>
